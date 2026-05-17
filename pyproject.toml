@@ -1,0 +1,76 @@
+[build-system]
+requires = ["setuptools>=61", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "auto-survey-agent"
+version = "0.1.0"
+description = "LangGraph deep-research agent with Tavily search, Qdrant RAG, and evaluation tooling"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "auto-survey-agent contributors" }]
+keywords = ["langgraph", "rag", "research-agent", "llm"]
+dependencies = [
+    "python-dotenv>=1.0.0",
+    "requests>=2.31.0",
+    "litellm>=1.40.0",
+    "langgraph>=0.2.0",
+    "qdrant-client>=1.9.0",
+    "fastembed>=0.3.0",
+]
+
+[project.optional-dependencies]
+eval = [
+    "pandas>=2.0.0",
+    "datasets>=2.16.0",
+    "ragas>=0.1.0",
+]
+api = [
+    "fastapi>=0.110.0",
+    "uvicorn[standard]>=0.27.0",
+    "pydantic>=2.0.0",
+]
+ui = [
+    "streamlit>=1.30.0",
+]
+dev = [
+    "pytest>=8.0.0",
+    "ruff>=0.4.0",
+    "mypy>=1.10.0",
+    "pandas>=2.0.0",
+]
+
+[project.scripts]
+survey-agent = "survey_agent.cli.survey:main"
+survey-eval = "survey_agent.cli.evaluate_cli:run"
+
+[tool.setuptools]
+py-modules = ["agent_core"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["survey_agent*"]
+
+[tool.setuptools.package-data]
+survey_agent = ["py.typed", "datasets/*.jsonl"]
+
+[tool.pytest.ini_options]
+markers = [
+    "integration: tests that need network or API keys",
+]
+testpaths = ["tests"]
+addopts = ["-m", "not integration"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]
+
+[tool.mypy]
+python_version = "3.10"
+warn_unused_ignores = true
+ignore_missing_imports = true
+files = ["survey_agent/state.py", "survey_agent/source_eval.py", "survey_agent/logutil.py"]

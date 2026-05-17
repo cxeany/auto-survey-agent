@@ -1,0 +1,5 @@
+# Optional RAGAS metrics for survey-eval (faithfulness, answer_relevancy, etc.).
+# Prefer installing extras from the repo root:
+#   pip install -e ".[eval]"
+datasets>=2.16.0
+ragas>=0.1.0

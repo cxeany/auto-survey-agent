@@ -1,0 +1,11 @@
+{"query": "大型语言模型(LLM)中的 KV Cache 显存优化技术综述，重点对比 PagedAttention, MQA (Multi-Query Attention) 和 GQA (Grouped-Query Attention) 的原理与加速效果"}
+{"query": "DeepSeek-V2 相比于 V1 版本在 MoE 架构上有哪些具体改进？"}
+{"query": "对比分析企业级复杂 RAG 系统落地中，使用 LangChain、LlamaIndex、LangGraph、LangChain4jj框架的优缺点、性能开销及选型建议"}
+{"query": "目前解决大模型长文本处理的主流算法对比"}
+{"query": "万卡集群大模型训练中的网络通信瓶颈，以及目前主流AI大厂（如Meta、阿里）的集群组网解决实践。"}
+{"query": "GPT-5.4 和 GPT-5.5 在性能和功能上有哪些显著差异？"}
+{"query": "大模型推理中，如何通过剪枝、量化、蒸馏等技术优化模型性能？"}
+{"query": "基于强化学习的大型语言模型微调方法综述，重点对比 PPO, DPO, DPO-RL, Reward-Tuning, Reinforcement Learning from Human Feedback (RLHF) 的原理与应用场景"}
+{"query": "3D 生成模型的技术演进，对传统游戏 3D 建模管线的冲击，以及目前的真实商业化落地痛点"}
+{"query": "固态电池商业化落地的最新进展与核心技术瓶颈"}
+
